@@ -1,0 +1,23 @@
+# compilação
+bin/
+out/
+target/
+*.class
+
+# Eclipse (.project, .classpath e .settings são versionados)
+.metadata/
+.recommenders/
+*.log
+
+# sistema
+.DS_Store
+Thumbs.db
+
+# senhas e configuração local do banco
+.env
+db.properties
+
+# documentos e pacotes não vão para o repositório público
+*.docx
+*.zip
+*.rar
