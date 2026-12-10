@@ -6,21 +6,15 @@ Modelo de classes em Java do domínio da Cavil (coleta de leite), a partir do DE
 
 ## Regras
 
-- Ninguém distribui tarefas: escolha uma [issue](https://github.com/pedroiff0/curricularizacao-poo/issues) livre e atribua a você antes de programar.
-- Uma issue aberta por pessoa de cada vez.
 - A `main` sempre compila e só recebe código por pull request (PR).
-- O PR fecha uma issue sua (`Closes #N`) e mexe só no que ela pede. Fora disso, é recusado.
+- O PR fecha uma issue sua (`Closes #N`) e mexe só no que ela pede.
 - Todo PR precisa da aprovação do @pedroiff0 ou do professor antes do merge.
-- Não suba documentos da Cavil nem dados de pessoas: o repositório é público.
 
 Nunca usou Git? Leia [Git e GitHub do zero](https://github.com/pedroiff0/curricularizacao-poo/wiki/Git-e-GitHub-do-zero).
 
 ## Pronto significa
 
 - Compila.
-- Atributos privados, com construtor que valida.
-- Situações inválidas lançam exceção.
-- Relacionamentos por objeto, não por `id`.
 
 ## Passo a passo no Eclipse
 
