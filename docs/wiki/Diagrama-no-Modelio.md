@@ -1,6 +1,6 @@
 # Diagrama de classes no Modelio
 
-O diagrama de classes é entrega obrigatória e tem uma pessoa responsável (veja a issue). Não precisa desenhar à mão: o módulo **Java Designer** do Modelio gera o código a partir do modelo e atualiza o modelo a partir do código.
+O diagrama de classes é entrega obrigatória e é responsabilidade do Pedro Rocha (issue #1). Não precisa desenhar à mão: o módulo **Java Designer** do Modelio gera o código a partir do modelo e atualiza o modelo a partir do código.
 
 ## Preparar (uma vez)
 
