@@ -3,8 +3,14 @@ bin/
 out/
 target/
 *.class
+*.jar
+*.war
 
-# Eclipse (.project, .classpath e .settings são versionados)
+# IDE: configuração pessoal (.project e .classpath são versionados para importar no Eclipse)
+.settings/
+.vscode/
+.idea/
+*.iml
 .metadata/
 .recommenders/
 *.log
@@ -21,3 +27,6 @@ db.properties
 *.docx
 *.zip
 *.rar
+
+# Eclipse: o projeto usa o pacote cavil, sem módulo
+module-info.java

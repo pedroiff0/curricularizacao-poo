@@ -50,12 +50,12 @@ Programe no Eclipse. Depois:
 
 ```bash
 git status
-git add src/caminho/SuaClasse.java
+git add src/cavil/SuaClasse.java
 git commit -m "feat: cria a classe Socorro"
 git push -u origin HEAD
 ```
 
-No site do GitHub, clique em **Compare & pull request**, escreva `Closes #numero` na descrição e peça revisão.
+No site do GitHub, clique em **Compare & pull request**, escreva `Refs #numero` na descrição (não use `Closes`: a issue fica aberta) e peça revisão.
 
 Mensagens de commit: comece com `feat:` (novidade), `fix:` (correção) ou `docs:` (documentação) e diga o que mudou.
 
@@ -85,7 +85,7 @@ o que veio da main
 Abra o arquivo, deixe o código correto, apague as três linhas de marcação, confira se compila e finalize:
 
 ```bash
-git add src/caminho/Arquivo.java
+git add src/cavil/Arquivo.java
 git commit
 ```
 
@@ -104,4 +104,4 @@ git branch -f main origin/main
 
 **Meu commit aparece sem a minha foto:** o `user.email` é diferente do e-mail da conta. Corrija antes dos próximos commits.
 
-**Quero descartar o que fiz num arquivo:** `git restore src/caminho/Arquivo.java` (apaga as mudanças sem volta).
+**Quero descartar o que fiz num arquivo:** `git restore src/cavil/Arquivo.java` (apaga as mudanças sem volta).
