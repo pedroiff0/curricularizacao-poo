@@ -8,7 +8,7 @@ public abstract class Pessoa {
 	
 	public Pessoa(String nome, String telefone, String cpf) {
 		if(nome == null || nome.isBlank() || telefone == null || telefone.isBlank()) {
-			throw new IllegalArgumentException("O dado não podem ser nulos ou deixados em branco!");
+			throw new IllegalArgumentException("Os dados não podem ser nulos ou deixados em branco!");
 		}
 		
 		if(cpf != null) {
@@ -36,7 +36,7 @@ public abstract class Pessoa {
 	
 	public void alterarContato(String nome, String telefone) {
 		if(nome == null || nome.isBlank() || telefone == null || telefone.isBlank()) {
-			throw new IllegalArgumentException("O dado não podem ser nulos ou deixados em branco!");
+			throw new IllegalArgumentException("Os dados não podem ser nulos ou deixados em branco!");
 		}
 		
 		this.nome = nome;
