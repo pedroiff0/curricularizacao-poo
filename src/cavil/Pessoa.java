@@ -7,8 +7,8 @@ public abstract class Pessoa {
 	private String cpf;
 	
 	public Pessoa(String nome, String telefone, String cpf) {
-		if(nome == null || telefone == null) {
-			throw new DadoInvalidoException("O dado não pode conter valor nulo!");
+		if(nome == null || nome.isBlank() || telefone == null || telefone.isBlank()) {
+			throw new IllegalArgumentException("O dado não podem ser nulos ou deixados em branco!");
 		}
 		
 		if(cpf != null) {
@@ -34,9 +34,9 @@ public abstract class Pessoa {
 		return cpf;
 	}
 	
-	public void alterarContato(String nome, String telefone) throws DadoInvalidoException{
-		if(nome == null || telefone == null) {
-			throw new DadoInvalidoException("O dado não pode conter valor nulo!");
+	public void alterarContato(String nome, String telefone) {
+		if(nome == null || nome.isBlank() || telefone == null || telefone.isBlank()) {
+			throw new IllegalArgumentException("O dado não podem ser nulos ou deixados em branco!");
 		}
 		
 		this.nome = nome;
@@ -109,4 +109,3 @@ public abstract class Pessoa {
 	}
 
 }
-
