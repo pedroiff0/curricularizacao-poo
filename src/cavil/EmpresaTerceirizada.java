@@ -27,7 +27,19 @@ public EmpresaTerceirizada (String razaoSocial, String cnpj) {
 	
 }
 
+public void adicionarCarreteiro(Carreteiro c) {
+	if(c != null && !carreteiros.contains(c)) {
+	carreteiros.add(c);
+	}
+}
 
+public void ativar() {
+	ativo = true;
+}
+
+public void desativar() {
+	ativo = false; 
+}
 
 
 }
