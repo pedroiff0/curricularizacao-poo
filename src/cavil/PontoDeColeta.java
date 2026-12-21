@@ -13,6 +13,8 @@ public class PontoDeColeta {
 
     private static final Pattern UF_VALIDA = Pattern.compile("[A-Za-z]{2}");
     private static final int ORDEM_MINIMA = 1;
+    private static final BigDecimal LATITUDE_MAXIMA = new BigDecimal("90");
+    private static final BigDecimal LONGITUDE_MAXIMA = new BigDecimal("180");
 
     private final String codigo;
     private final String nome;
@@ -77,9 +79,98 @@ public class PontoDeColeta {
         linha.adicionarPonto(this);
     }
 
+    public String getCodigo() {
+        return codigo;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public String getEndereco() {
+        return endereco;
+    }
+
+    public String getMunicipio() {
+        return municipio;
+    }
+
+    public String getUf() {
+        return uf;
+    }
+
+    public int getOrdem() {
+        return ordem;
+    }
+
+    public BigDecimal getLatitude() {
+        return latitude;
+    }
+
+    public BigDecimal getLongitude() {
+        return longitude;
+    }
+
+    public boolean isAtivo() {
+        return ativo;
+    }
+
+    public Cooperado getCooperado() {
+        return cooperado;
+    }
+
+    public Linha getLinha() {
+        return linha;
+    }
+
+    /**
+     * Troca a posição de visita do ponto na linha.
+     *
+     * @param novaOrdem nova posição, a partir de 1
+     * @throws DadoInvalidoException se a nova ordem for menor que 1
+     */
+    public void reordenar(int novaOrdem) throws DadoInvalidoException {
+        validarOrdem(novaOrdem);
+        this.ordem = novaOrdem;
+    }
+
+    /** Marca o ponto como inativo. Chamar de novo não tem efeito. */
+    public void desativar() {
+        this.ativo = false;
+    }
+
+    /**
+     * Define a latitude do ponto.
+     *
+     * @param latitude latitude em graus, de -90 a 90; {@code null} para deixar vazia
+     * @throws DadoInvalidoException se o valor estiver fora da faixa
+     */
+    public void setLatitude(BigDecimal latitude) throws DadoInvalidoException {
+        validarFaixa(latitude, LATITUDE_MAXIMA, "latitude");
+        this.latitude = latitude;
+    }
+
+    /**
+     * Define a longitude do ponto.
+     *
+     * @param longitude longitude em graus, de -180 a 180; {@code null} para deixar vazia
+     * @throws DadoInvalidoException se o valor estiver fora da faixa
+     */
+    public void setLongitude(BigDecimal longitude) throws DadoInvalidoException {
+        validarFaixa(longitude, LONGITUDE_MAXIMA, "longitude");
+        this.longitude = longitude;
+    }
+
     private static void validarOrdem(int ordem) throws DadoInvalidoException {
         if (ordem < ORDEM_MINIMA) {
             throw new DadoInvalidoException("A ordem de visita deve ser maior ou igual a " + ORDEM_MINIMA + ".");
+        }
+    }
+
+    private static void validarFaixa(BigDecimal valor, BigDecimal limite, String campo)
+            throws DadoInvalidoException {
+        if (valor != null && valor.abs().compareTo(limite) > 0) {
+            throw new DadoInvalidoException("A " + campo + " deve estar entre -" + limite + " e " + limite + ".");
         }
     }
 }
