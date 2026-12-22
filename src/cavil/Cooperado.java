@@ -1,3 +1,5 @@
+package cavil;
+
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -15,7 +17,7 @@ public class Cooperado extends Pessoa {
 	public Cooperado(String nome, String telefone, String cpf, String matricula) {
 		super(nome, telefone, cpf);
 		if (matricula == null || matricula.isBlank()) {
-			throw new IllegalArgumentException("MatrÌcula inv·lida");
+			throw new IllegalArgumentException("Matr√≠cula inv√°lida");
 		}
 		this.matricula = matricula;
 		this.cadastradoEm = LocalDateTime.now();
@@ -70,7 +72,7 @@ public class Cooperado extends Pessoa {
 
 	public void adicionarPonto(PontoDeColeta ponto) {
 		if (ponto == null) {
-			throw new IllegalArgumentException("Ponto inv·lido");
+			throw new IllegalArgumentException("Ponto inv√°lido");
 		}
 		if (!pontos.contains(ponto)) {
 			pontos.add(ponto);
@@ -79,7 +81,7 @@ public class Cooperado extends Pessoa {
 
 	public void adicionarContracheque(Contracheque contracheque) {
 		if (contracheque == null) {
-			throw new IllegalArgumentException("Contracheque inv·lido");
+			throw new IllegalArgumentException("Contracheque inv√°lido");
 		}
 		contracheques.add(contracheque);
 	}
