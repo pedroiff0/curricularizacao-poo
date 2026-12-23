@@ -7,6 +7,8 @@ import java.util.List;
 
 public class Cooperado extends Pessoa {
 
+	private static final int LIMITE_DE_ADVERTENCIAS = 3;
+
 	private String matricula;
 	private LocalDateTime cadastradoEm;
 	private LocalDate desligadoEm;
@@ -84,6 +86,33 @@ public class Cooperado extends Pessoa {
 			throw new IllegalArgumentException("Contracheque inválido");
 		}
 		contracheques.add(contracheque);
+	}
+
+	public Advertencia advertir(MotivoAdvertencia motivo, String descricao, String responsavel, Coleta coleta)
+			throws DadoInvalidoException, OperacaoNaoPermitidaException {
+		if (!isAtivo()) {
+			throw new OperacaoNaoPermitidaException("O cooperado já foi desligado e não pode ser advertido.");
+		}
+
+		// O construtor valida os dados: se algo for inválido, nada é guardado.
+		Advertencia advertencia = new Advertencia(this, advertencias.size() + 1, motivo, descricao, responsavel,
+				coleta);
+		advertencias.add(advertencia);
+
+		if (advertencias.size() == LIMITE_DE_ADVERTENCIAS) {
+			desligar(LocalDate.now());
+		}
+		return advertencia;
+	}
+
+	public void desligar(LocalDate data) throws DadoInvalidoException, OperacaoNaoPermitidaException {
+		if (!isAtivo()) {
+			throw new OperacaoNaoPermitidaException("O cooperado já foi desligado.");
+		}
+		if (data == null) {
+			throw new DadoInvalidoException("Informe a data do desligamento.");
+		}
+		this.desligadoEm = data;
 	}
 
 }
