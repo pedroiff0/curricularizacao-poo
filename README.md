@@ -168,8 +168,8 @@ Pendências, uma por issue (situação atualizada na [lista de issues](https://g
 
 ### Exceções e classes <!-- omit in toc -->
 
-- [ ] [#2](https://github.com/pedroiff0/curricularizacao-poo/issues/2) Exceções do domínio
-- [ ] [#28](https://github.com/pedroiff0/curricularizacao-poo/issues/28) Enumerações do domínio
+- [x] [#2](https://github.com/pedroiff0/curricularizacao-poo/issues/2) Exceções do domínio
+- [x] [#28](https://github.com/pedroiff0/curricularizacao-poo/issues/28) Enumerações do domínio
 - [ ] [#3](https://github.com/pedroiff0/curricularizacao-poo/issues/3) Classe Pessoa
 - [ ] [#4](https://github.com/pedroiff0/curricularizacao-poo/issues/4) Classe Cooperado
 - [ ] [#5](https://github.com/pedroiff0/curricularizacao-poo/issues/5) Classe Carreteiro
